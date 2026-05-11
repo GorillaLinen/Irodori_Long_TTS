@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Irodori Long TTS</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Irodori-TTS batch frontend</p>
+          <h1>Irodori Long TTS</h1>
+        </div>
+        <div class="status-pill" id="connectionStatus">未接続</div>
+      </header>
+
+      <section class="workspace" aria-label="長文TTSワークスペース">
+        <aside class="control-panel">
+          <div class="panel-section">
+            <h2>接続</h2>
+            <label class="field">
+              <span>APIエンドポイント</span>
+              <input id="endpointInput" type="url" value="http://localhost:8787/gradio_api/call/_run_generation">
+            </label>
+            <label class="field">
+              <span>Checkpoint</span>
+              <input id="checkpointInput" type="text" value="Aratako/Irodori-TTS-500M-v2">
+            </label>
+            <label class="field">
+              <span>デバイス</span>
+              <select id="deviceSelect">
+                <option value="cuda">cuda</option>
+                <option value="cpu">cpu</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>参照音声</span>
+              <input id="refAudioInput" type="file" accept="audio/*">
+            </label>
+            <label class="field">
+              <span>Seed</span>
+              <input id="seedInput" type="text" placeholder="空欄ならランダム">
+            </label>
+          </div>
+
+          <div class="panel-section">
+            <h2>分割</h2>
+            <label class="field compact">
+              <span>最大文字数</span>
+              <input id="chunkSizeInput" type="number" min="80" max="1200" step="20" value="360">
+            </label>
+            <label class="field compact">
+              <span>Num Steps</span>
+              <input id="numStepsInput" type="number" min="1" max="120" step="1" value="40">
+            </label>
+            <label class="checkline">
+              <input id="mergeShortInput" type="checkbox" checked>
+              <span>短い文を前後にまとめる</span>
+            </label>
+            <div class="preset-row" aria-label="感情プリセット">
+              <button type="button" data-emoji="😊">😊</button>
+              <button type="button" data-emoji="😢">😢</button>
+              <button type="button" data-emoji="😠">😠</button>
+              <button type="button" data-emoji="🤔">🤔</button>
+            </div>
+          </div>
+
+          <div class="panel-section metrics" aria-label="統計">
+            <div>
+              <strong id="charCount">0</strong>
+              <span>文字</span>
+            </div>
+            <div>
+              <strong id="chunkCount">0</strong>
+              <span>チャンク</span>
+            </div>
+            <div>
+              <strong id="doneCount">0</strong>
+              <span>完了</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="editor-area">
+          <div class="editor-header">
+            <h2>原稿</h2>
+            <div class="toolbar">
+              <button type="button" id="sampleButton">サンプル</button>
+              <button type="button" id="clearButton">クリア</button>
+              <button type="button" id="splitButton">分割</button>
+              <button type="button" class="primary" id="runButton">変換開始</button>
+            </div>
+          </div>
+          <textarea id="textInput" class="script-input" placeholder="ここに長文を貼り付けます。句点、改行、括弧を見ながら自然な読み上げ単位に分割します。"></textarea>
+
+          <div class="progress-wrap" aria-label="変換進捗">
+            <div class="progress-label">
+              <span id="progressText">待機中</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+          </div>
+
+          <div class="queue-header">
+            <h2>チャンク</h2>
+            <div class="toolbar">
+              <button type="button" id="retryButton">失敗を再試行</button>
+              <button type="button" id="combineMp3Button">MP3結合</button>
+              <button type="button" id="downloadManifestButton">設定を書き出し</button>
+            </div>
+          </div>
+          <ol class="chunk-list" id="chunkList" aria-live="polite"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="chunkTemplate">
+      <li class="chunk-card">
+        <div class="chunk-meta">
+          <span class="chunk-index"></span>
+          <span class="chunk-length"></span>
+          <span class="chunk-state">待機中</span>
+        </div>
+        <textarea class="chunk-text"></textarea>
+        <div class="chunk-actions">
+          <audio controls></audio>
+          <button type="button" class="single-run">変換</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

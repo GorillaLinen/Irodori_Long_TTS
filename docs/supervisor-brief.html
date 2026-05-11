@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Irodori Long TTS 説明資料</title>
+    <style>
+      :root {
+        --ink: #1e252b;
+        --muted: #65717d;
+        --line: #d8e0e7;
+        --paper: #ffffff;
+        --bg: #eef2f5;
+        --accent: #0f7b6c;
+        --accent-soft: #e2f3ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+        line-height: 1.7;
+      }
+
+      .deck {
+        display: grid;
+        gap: 22px;
+        margin: 0 auto;
+        max-width: 1120px;
+        padding: 28px;
+      }
+
+      .slide {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 18px 45px rgba(35, 48, 61, 0.1);
+        min-height: 560px;
+        padding: 46px 54px;
+      }
+
+      .title-slide {
+        align-content: center;
+        display: grid;
+        min-height: 640px;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0;
+        margin: 0 0 8px;
+      }
+
+      h1,
+      h2,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: 52px;
+        line-height: 1.15;
+        margin-bottom: 18px;
+      }
+
+      h2 {
+        border-bottom: 3px solid var(--accent);
+        font-size: 32px;
+        line-height: 1.25;
+        padding-bottom: 12px;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 22px;
+        max-width: 780px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .box {
+        background: var(--accent-soft);
+        border: 1px solid #b8ded6;
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+
+      .box strong {
+        display: block;
+        font-size: 19px;
+        margin-bottom: 6px;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.4em;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      .flow {
+        counter-reset: step;
+        display: grid;
+        gap: 12px;
+        padding: 0;
+      }
+
+      .flow li {
+        align-items: center;
+        background: #f7f9fb;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: grid;
+        grid-template-columns: 46px 1fr;
+        list-style: none;
+        margin: 0;
+        min-height: 54px;
+        padding: 10px 16px;
+      }
+
+      .flow li::before {
+        align-items: center;
+        background: var(--accent);
+        border-radius: 999px;
+        color: #fff;
+        content: counter(step);
+        counter-increment: step;
+        display: inline-flex;
+        font-weight: 800;
+        height: 30px;
+        justify-content: center;
+        width: 30px;
+      }
+
+      .quote {
+        background: #f7f9fb;
+        border-left: 6px solid var(--accent);
+        font-size: 28px;
+        font-weight: 800;
+        margin: 34px 0 0;
+        padding: 22px 26px;
+      }
+
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .data-flow {
+        align-items: stretch;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 28px 1fr 28px 1fr;
+        margin-top: 24px;
+      }
+
+      .flow-card {
+        background: #f7f9fb;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: grid;
+        gap: 6px;
+        min-height: 112px;
+        padding: 16px;
+      }
+
+      .flow-card strong {
+        color: var(--accent);
+        font-size: 18px;
+      }
+
+      .arrow {
+        align-items: center;
+        color: var(--accent);
+        display: flex;
+        font-size: 26px;
+        font-weight: 800;
+        justify-content: center;
+      }
+
+      .flow-note {
+        background: var(--accent-soft);
+        border: 1px solid #b8ded6;
+        border-radius: 8px;
+        margin-top: 22px;
+        padding: 16px 18px;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .deck {
+          display: block;
+          padding: 0;
+        }
+
+        .slide {
+          border: 0;
+          box-shadow: none;
+          min-height: 100vh;
+          page-break-after: always;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .deck {
+          padding: 12px;
+        }
+
+        .slide {
+          min-height: auto;
+          padding: 28px 22px;
+        }
+
+        h1 {
+          font-size: 36px;
+        }
+
+        h2 {
+          font-size: 25px;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .data-flow {
+          grid-template-columns: 1fr;
+        }
+
+        .arrow {
+          min-height: 24px;
+          transform: rotate(90deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck">
+      <section class="slide title-slide">
+        <p class="eyebrow">Irodori-TTS 長文変換フロントエンド</p>
+        <h1>Irodori Long TTS<br>説明資料</h1>
+        <p class="lead">長い原稿を、確認しながら音声化し、最後に1本の音声ファイルへまとめるための作業補助ツールです。</p>
+      </section>
+
+      <section class="slide">
+        <h2>何のためのソフトか</h2>
+        <p>長い文章を自然な区切りに分けながら、Irodori-TTSで音声化するための操作画面です。</p>
+        <p>長文を一度に変換すると、途中で失敗したり、確認や作り直しが難しくなったりします。このソフトでは、文章を短い単位に分けて順番に変換し、最後に1つの音声ファイルとしてまとめられます。</p>
+        <p class="quote">長文ナレーション制作を、分割・確認・再実行・結合まで一画面で扱えます。</p>
+      </section>
+
+      <section class="slide">
+        <h2>できること</h2>
+        <div class="grid">
+          <div class="box"><strong>長文入力</strong>原稿をそのまま貼り付けて作業できます。</div>
+          <div class="box"><strong>自動分割</strong>句読点や改行を見ながら読み上げ単位に分けます。</div>
+          <div class="box"><strong>順次変換</strong>分割された文章を1つずつ音声化します。</div>
+          <div class="box"><strong>部分再実行</strong>失敗した箇所や直した箇所だけ再変換できます。</div>
+          <div class="box"><strong>音声確認</strong>生成された音声を画面上で再生できます。</div>
+          <div class="box"><strong>MP3結合</strong>完成した音声をまとめて保存できます。</div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <h2>業務上のメリット</h2>
+        <ul>
+          <li>長文ナレーション作成の手順をまとめられる</li>
+          <li>一部だけ直せるため、作り直しの時間を減らせる</li>
+          <li>変換状況が見えるため、途中経過を確認しやすい</li>
+          <li>原稿、分割単位、生成音声を同じ画面で管理できる</li>
+          <li>最後に別ツールで音声を結合する手間を減らせる</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <h2>使い方の流れ</h2>
+        <ol class="flow">
+          <li>Irodori-TTSを起動する</li>
+          <li>この画面を http://localhost:8787 で開く</li>
+          <li>原稿を貼り付ける</li>
+          <li>「分割」で読み上げ単位を確認する</li>
+          <li>「変換開始」で音声化する</li>
+          <li>生成された音声を確認する</li>
+          <li>「MP3結合」で完成ファイルを保存する</li>
+        </ol>
+      </section>
+
+      <section class="slide">
+        <h2>画面の見方</h2>
+        <ul>
+          <li>左側: 接続先、モデル、参照音声、分割設定</li>
+          <li>中央: 原稿入力欄</li>
+          <li>下部: 分割された文章と音声の一覧</li>
+          <li>進捗バー: 何件完了したかを表示</li>
+          <li>MP3結合ボタン: 完了した音声を1本にまとめる</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <h2>データの受け渡しフロー</h2>
+        <div class="data-flow" aria-label="データの受け渡しフロー">
+          <div class="flow-card">
+            <strong>1. 原稿</strong>
+            <span>利用者が長文を貼り付ける</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flow-card">
+            <strong>2. 分割</strong>
+            <span>読み上げ単位に分ける</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flow-card">
+            <strong>3. 送信</strong>
+            <span>1チャンクずつ渡す</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flow-card">
+            <strong>4. Irodori-TTS</strong>
+            <span>音声ファイルを生成する</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flow-card">
+            <strong>5. 確認</strong>
+            <span>画面上で再生する</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flow-card">
+            <strong>6. 結合</strong>
+            <span>MP3またはWAVで保存する</span>
+          </div>
+        </div>
+        <p class="note flow-note">外部サービスへ送る仕組みではなく、同じPC内で起動しているIrodori-TTSとやり取りします。フロントエンドは操作画面、ローカルプロキシは橋渡し、Irodori-TTSは音声生成を担当します。</p>
+      </section>
+
+      <section class="slide">
+        <h2>担当する役割</h2>
+        <div class="grid">
+          <div class="box"><strong>フロントエンド</strong>原稿入力、分割、進捗表示、音声確認を担当します。</div>
+          <div class="box"><strong>ローカルプロキシ</strong>ブラウザとIrodori-TTSの間でデータを橋渡しします。</div>
+          <div class="box"><strong>Irodori-TTS</strong>受け取った文章を音声ファイルに変換します。</div>
+          <div class="box"><strong>ffmpeg</strong>複数の音声ファイルを1本のMP3へまとめます。</div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <h2>運用時の注意</h2>
+        <ul>
+          <li>Irodori-TTS本体が先に起動している必要があります。</li>
+          <li>変換中はブラウザやサーバー画面を閉じないでください。</li>
+          <li>とても長い原稿は、分割数が多くなるため時間がかかります。</li>
+          <li>MP3化にはffmpegが必要です。使えない場合はWAVとして保存されます。</li>
+          <li>音声品質は、原稿の句読点、改行、参照音声の品質に影響されます。</li>
+        </ul>
+      </section>
+
+      <section class="slide">
+        <h2>導入効果のイメージ</h2>
+        <p>従来は、長文を手で分け、個別に変換し、音声を確認し、必要に応じて再変換し、最後に別ツールで結合する必要がありました。</p>
+        <p>このソフトでは、その一連の作業を1つの画面で行えます。特に、失敗した部分だけ再実行できる点と、最後に自動結合できる点が作業短縮につながります。</p>
+        <p class="quote">長い原稿を、少ない手戻りで完成音声まで持っていくための道具です。</p>
+      </section>
+    </main>
+  </body>
+</html>
